@@ -1,16 +1,16 @@
 (function(){
-var D=window.DECK||[];var i=0;var img=document.getElementById('simg'),cnt=document.getElementById('scount'),ttl=document.getElementById('stitle'),
+var V='?v='+(window.SITE_V||'');var D=window.DECK||[];var i=0;var img=document.getElementById('simg'),cnt=document.getElementById('scount'),ttl=document.getElementById('stitle'),
 tv=document.getElementById('stext'),th=document.getElementById('thumbs'),stage=document.getElementById('stage'),viewer=document.getElementById('viewer');
 function pad(n){return (n<10?'0':'')+n}
-function show(k,push){if(k<0||k>=D.length)return;i=k;var s=D[i];img.src='slides/s'+pad(s.n)+'.webp';img.alt='第'+s.n+'頁：'+s.title;
+function show(k,push){if(k<0||k>=D.length)return;i=k;var s=D[i];img.src='slides/s'+pad(s.n)+'.webp'+V;img.alt='第'+s.n+'頁：'+s.title;
 cnt.textContent=s.n+' / '+D.length;ttl.textContent=s.title;
 var h='<h3>第'+s.n+'頁　'+esc(s.title)+'</h3><ul>';s.text.forEach(function(t){h+='<li>'+esc(t)+'</li>'});tv.innerHTML=h+'</ul>';
 [].forEach.call(th.children,function(b,j){b.classList.toggle('on',j===i);if(j===i&&push!==false){b.scrollIntoView({block:'nearest',inline:'center'})}});
 if(push!==false&&history.replaceState)history.replaceState(null,'','#s'+s.n);
-var n=new Image();if(i+1<D.length)n.src='slides/s'+pad(D[i+1].n)+'.webp';}
+var n=new Image();if(i+1<D.length)n.src='slides/s'+pad(D[i+1].n)+'.webp'+V;}
 function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 D.forEach(function(s,j){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','第'+s.n+'頁 '+s.title);
-b.innerHTML='<img loading="lazy" src="slides/thumbs/s'+pad(s.n)+'.webp" alt="">';b.onclick=function(){show(j)};th.appendChild(b)});
+b.innerHTML='<img loading="lazy" src="slides/thumbs/s'+pad(s.n)+'.webp'+V+'" alt="">';b.onclick=function(){show(j)};th.appendChild(b)});
 document.getElementById('prev').onclick=function(){show(i-1)};document.getElementById('next').onclick=function(){show(i+1)};
 document.getElementById('ttext').onclick=function(){var h=tv.hidden;tv.hidden=!h;this.setAttribute('aria-pressed',h?'true':'false');this.textContent=h?'隱藏文字版':'文字版'};
 document.getElementById('fs').onclick=function(){if(document.fullscreenElement){document.exitFullscreen()}else if(viewer.requestFullscreen){viewer.requestFullscreen()}};
@@ -20,6 +20,7 @@ var x0=null,y0=null;stage.addEventListener('touchstart',function(e){x0=e.touches
 stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(dx<0?i+1:i-1)}x0=null},{passive:true});
 stage.addEventListener('click',function(e){var r=stage.getBoundingClientRect();show(e.clientX-r.left>r.width/2?i+1:i-1)});
 var m=location.hash.match(/^#s(\d+)$/);show(m?Math.min(D.length,Math.max(1,+m[1]))-1:0,!!m);
+window.addEventListener('hashchange',function(){var h=location.hash.match(/^#s(\d+)$/);if(h){show(Math.min(D.length,Math.max(1,+h[1]))-1,false);viewer.scrollIntoView({behavior:'smooth',block:'start'})}});
 // 影片：點了才載入；file:// 開啟時改開新分頁
 var local=location.protocol==='file:';
 [].forEach.call(document.querySelectorAll('.facade[data-vid]'),function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-vid');
