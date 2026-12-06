@@ -69,6 +69,7 @@ footer .in{max-width:1100px;margin:0 auto}footer a{color:#BDEDEA}
 .phgrid figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(6,47,92,.82);color:#fff;padding:6px 12px;font-size:15px;line-height:1.45}
 .phgrid figcaption b{color:#FFD3BF;margin-right:6px}
 .phgrid figure:not(:first-child) figcaption{font-size:13.5px;padding:5px 10px}
-@media (max-width:640px){.phgrid{grid-template-columns:1fr 1fr}.phgrid figure:first-child{grid-column:1/-1;grid-row:auto}.phgrid figure:not(:first-child) img{height:auto}.phgrid figure:not(:first-child) figcaption{position:static;font-size:13px;padding:5px 8px}}
+/* 手機：每張照片一欄滿版，不擠成小縮圖（學生實作增補版） */
+@media (max-width:640px){.phgrid{grid-template-columns:1fr}.phgrid figure:first-child{grid-row:auto}.phgrid img{height:auto}.phgrid figure:not(:first-child) figcaption{font-size:14px;padding:6px 10px}}
 @media (max-width:640px){body{font-size:16px}.pill{font-size:13px;border-radius:14px}header.hero{min-height:72vh;background-position:22% center}.hero .in{padding-top:10vh}.vbar button{padding:8px 11px}.thumbs button{width:100px}.thumbs img{width:96px}.card img.logo{width:72px;height:72px}}
 @media print{nav.top,.thumbs,.vbar{display:none}}
