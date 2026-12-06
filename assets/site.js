@@ -1,8 +1,16 @@
 (function(){
 var V='?v='+(window.SITE_V||'');var D=window.DECK||[];var i=0;var img=document.getElementById('simg'),cnt=document.getElementById('scount'),ttl=document.getElementById('stitle'),
 tv=document.getElementById('stext'),th=document.getElementById('thumbs'),stage=document.getElementById('stage'),viewer=document.getElementById('viewer');
+// 海浪版：只在封面與章節頁（DECK 的 wave=1）顯示下緣海浪；系統設定「減少動態」時預設關閉，按鈕可隨時開關
+var sbox=document.getElementById('sbox'),tw=document.getElementById('twave'),mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+function savedWave(){try{return localStorage.getItem('tc-wave')}catch(e){return null}}
+var waveOn=savedWave()?savedWave()==='on':!(mq&&mq.matches);
+function applyWave(){var s=D[i];sbox.classList.toggle('wv',!!(waveOn&&s&&s.wave&&img.complete&&img.naturalWidth));tw.setAttribute('aria-pressed',waveOn?'true':'false');tw.textContent=waveOn?'海浪動畫：開':'海浪動畫：關'}
+img.addEventListener('load',applyWave);
+tw.onclick=function(){waveOn=!waveOn;try{localStorage.setItem('tc-wave',waveOn?'on':'off')}catch(e){}applyWave()};
+if(mq){var onMq=function(){if(!savedWave()){waveOn=!mq.matches;applyWave()}};if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq)}
 function pad(n){return (n<10?'0':'')+n}
-function show(k,push){if(k<0||k>=D.length)return;i=k;var s=D[i];img.src='slides/s'+pad(s.n)+'.webp'+V;img.alt='第'+s.n+'頁：'+s.title;
+function show(k,push){if(k<0||k>=D.length)return;i=k;var s=D[i];sbox.classList.remove('wv');img.src='slides/s'+pad(s.n)+'.webp'+V;applyWave();img.alt='第'+s.n+'頁：'+s.title;
 cnt.textContent=s.n+' / '+D.length;ttl.textContent=s.title;
 var h='<h3>第'+s.n+'頁　'+esc(s.title)+'</h3><ul>';s.text.forEach(function(t){h+='<li>'+esc(t)+'</li>'});tv.innerHTML=h+'</ul>';
 [].forEach.call(th.children,function(b,j){b.classList.toggle('on',j===i);if(j===i&&push!==false){b.scrollIntoView({block:'nearest',inline:'center'})}});

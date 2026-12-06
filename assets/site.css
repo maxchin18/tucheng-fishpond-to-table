@@ -28,8 +28,20 @@ h2{font-size:clamp(24px,4vw,34px);color:var(--navy);margin:0 0 6px}
 /* viewer */
 .viewer{background:var(--navy);border-radius:18px;padding:12px;color:#fff;scroll-margin-top:52px}
 main section{scroll-margin-top:40px}
-.stage{position:relative;aspect-ratio:16/9;background:#0a2240;border-radius:12px;overflow:hidden;touch-action:pan-y}
-.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage{position:relative;aspect-ratio:16/9;background:#0a2240;border-radius:12px;overflow:hidden;touch-action:pan-y;container-type:size}
+/* 投影片框：永遠是 16:9（全螢幕時置中），海浪圖層用比例對齊投影片 */
+.sbox{position:absolute;inset:0;margin:auto;width:min(100cqw,calc(100cqh*16/9));height:min(100cqh,calc(100cqw*9/16));overflow:hidden}
+#simg{width:100%;height:100%;object-fit:contain;display:block}
+/* 海浪版：封面與章節頁下緣的海浪（靜止位置與投影片重合；水平約0.8%、垂直約0.6%的緩慢橢圓循環） */
+.wave{position:absolute;left:-0.3125%;top:67.9167%;width:101.7187%;height:32.9167%;pointer-events:none;display:none}
+.sbox.wv .wave{display:block}
+.wave .wx,.wave img{display:block;width:100%;height:100%}
+.wave .wx{animation:wvx 4s ease-in-out infinite alternate}
+.wave img{animation:wvy 4s ease-in-out -2s infinite alternate}
+@keyframes wvx{from{transform:translateX(0)}to{transform:translateX(-0.7865%)}}
+@keyframes wvy{from{transform:translateY(-0.9114%)}to{transform:translateY(0.9114%)}}
+@supports not (width:1cqw){.sbox{width:100%;height:100%}.viewer:fullscreen .wave{display:none!important}}
+.vbar button.ghost[aria-pressed="true"]#twave{border-color:#9FE3DD}
 .vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .vbar .count{font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
 .vbar button{background:#fff;color:var(--navy);border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
@@ -72,4 +84,4 @@ footer .in{max-width:1100px;margin:0 auto}footer a{color:#BDEDEA}
 /* 手機：每張照片一欄滿版，不擠成小縮圖（學生實作增補版） */
 @media (max-width:640px){.phgrid{grid-template-columns:1fr}.phgrid figure:first-child{grid-row:auto}.phgrid img{height:auto}.phgrid figure:not(:first-child) figcaption{font-size:14px;padding:6px 10px}}
 @media (max-width:640px){body{font-size:16px}.pill{font-size:13px;border-radius:14px}header.hero{min-height:72vh;background-position:22% center}.hero .in{padding-top:10vh}.vbar button{padding:8px 11px}.thumbs button{width:100px}.thumbs img{width:96px}.card img.logo{width:72px;height:72px}}
-@media print{nav.top,.thumbs,.vbar{display:none}}
+@media print{nav.top,.thumbs,.vbar,.wave{display:none}}
